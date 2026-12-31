@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Find and remove my info</title>
+<style>
+:root{--bg:#f3f6f5;--fg:#14302c;--card:#fff;--line:#b9ccc7;--go:#0b6e5f;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1b19;--fg:#e3efec;--card:#162825;--line:#31504a;--go:#5fd0ba}}
+body{font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg);max-width:720px;margin:auto;padding:16px}
+input,select,button,textarea{font:inherit;width:100%;box-sizing:border-box;padding:10px;margin:4px 0;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)}
+button{border-color:var(--go);cursor:pointer}a{color:var(--go)}
+li{content-visibility:auto;contain-intrinsic-size:auto 50px;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}li a{flex:1;overflow-wrap:anywhere}li select{width:auto}ul{padding:0}
+</style></head><body>
+<h1>Find and remove my info</h1>
+<p>For your own details only. They are saved only in this browser. Tapping a search sends that term to Google or Bing.</p>
+<input id="n" placeholder="Full name"><input id="e" type="email" placeholder="Gmail address"><input id="p" type="tel" placeholder="Phone, e.g. 555-123-4567"><input id="c" placeholder="City or state (optional)">
+<h2>Automatic search</h2><input id="k" type="password" placeholder="Paste Tavily API key"><button id="go">Search automatically</button><p id="st"></p><div id="res"></div>
+<h2>Whole-web searches</h2><div id="web"></div>
+<h2>Photos and leaks</h2>
+<p><a target="_blank" rel="noopener" href="https://lens.google.com/">Google Lens</a>, <a target="_blank" rel="noopener" href="https://tineye.com/">TinEye</a>, <a target="_blank" rel="noopener" href="https://yandex.com/images/">Yandex Images</a>, <a target="_blank" rel="noopener" href="https://www.bing.com/visualsearch">Bing Visual Search</a> (upload your photo there)<br>
+<a target="_blank" rel="noopener" href="https://haveibeenpwned.com/">Have I Been Pwned</a>, <a target="_blank" rel="noopener" href="https://myactivity.google.com/results-about-you">Google Results about you</a></p>
+<h2 id="h"></h2><input id="f" placeholder="Filter sites"><select id="by"><option value="n">Search by name</option><option value="p">Search by phone</option><option value="e">Search by email</option></select><button id="nx">Open next unchecked site</button><ul id="l"></ul>
+<h2>Removal request</h2><input id="u" placeholder="Paste the link that shows your info"><button id="mk">Write request</button><textarea id="t" rows="10"></textarea>
+<script>
+const D=[...new Set(`truepeoplesearch.com fastpeoplesearch.com whitepages.com spokeo.com beenverified.com intelius.com truthfinder.com instantcheckmate.com peoplefinders.com radaris.com mylife.com nuwber.com thatsthem.com usphonebook.com peekyou.com pipl.com zabasearch.com anywho.com addresses.com 411.com peoplesearchnow.com searchpeoplefree.com cyberbackgroundchecks.com familytreenow.com clustrmaps.com rehold.com homemetry.com neighborwho.com ownerly.com numlookup.com spydialer.com calleridtest.com 800notes.com whocalledme.com shouldianswer.com truecaller.com sync.me hiya.com eyecon-app.com getcontact.com ussearch.com publicrecords.com publicrecordsnow.com checkpeople.com infotracer.com peoplelooker.com peoplesmart.com privateeye.com propeoplesearch.com smartbackgroundchecks.com advancedbackgroundchecks.com backgroundchecks.com goodhire.com checkr.com sterlingcheck.com publicdatacheck.com freepeoplesearch.com peoplewhiz.com peoplebyname.com newenglandfacts.com officialusa.com unmask.com idcrawl.com socialcatfish.com usersearch.org webmii.com yasni.com 192.com 118118.com ukphonebook.com canada411.ca 411.ca whitepages.com.au truelocal.com.au reversephonelookup.com phonebooks.com yellowpages.com whitepages.ca kiwirecords.com quickpeopletrace.com peopletraceuk.com infobel.com findpeoplesearch.com voterrecords.com unitedstatesphonebook.com arrestfacts.com courtrecords.org countyoffice.org staterecords.org searchquarry.com govarrestrecords.com recordsfinder.com persopo.com fastbackgroundcheck.com veripages.com information.com centeda.com vericora.com kidslivesafe.com verecor.com inforver.com confidentialphonelookup.com searchbug.com skipease.com pimeyes.com facecheck.id classmates.com ancestry.com myheritage.com findmypast.com familysearch.org geni.com findagrave.com legacy.com acxiom.com epsilon.com oracle.com liveramp.com experian.com equifax.com transunion.com lexisnexis.com corelogic.com zoominfo.com apollo.io rocketreach.co lusha.com contactout.com signalhire.com hunter.io snov.io adapt.io seamless.ai leadiq.com kaspr.io cognism.com uplead.com datanyze.com aeroleads.com clearbit.com peopledatalabs.com fullcontact.com coresignal.com lead411.com salesintel.io slintel.com theorg.com crunchbase.com opencorporates.com bizapedia.com corporationwiki.com dnb.com manta.com buzzfile.com facebook.com instagram.com x.com linkedin.com tiktok.com reddit.com pinterest.com snapchat.com youtube.com threads.net bsky.app mastodon.social tumblr.com flickr.com medium.com substack.com quora.com github.com gitlab.com stackoverflow.com replit.com codepen.io dev.to twitch.tv steamcommunity.com discord.com t.me vk.com ok.ru weibo.com soundcloud.com bandcamp.com spotify.com mixcloud.com vimeo.com dailymotion.com deviantart.com behance.net dribbble.com artstation.com 500px.com unsplash.com vsco.co imgur.com about.me linktr.ee gravatar.com keybase.io patreon.com ko-fi.com buymeacoffee.com etsy.com ebay.com poshmark.com mercari.com depop.com venmo.com cash.app gofundme.com meetup.com eventbrite.com nextdoor.com yelp.com tripadvisor.com goodreads.com letterboxd.com last.fm strava.com alltrails.com untappd.com myanimelist.net chess.com roblox.com xboxgamertag.com psnprofiles.com wattpad.com fanfiction.net archiveofourown.org slideshare.net scribd.com issuu.com academia.edu researchgate.net orcid.org pastebin.com trello.com fiverr.com upwork.com freelancer.com indeed.com glassdoor.com wellfound.com xing.com zillow.com realtor.com redfin.com trulia.com`.split(/\s+/))];
+const $=i=>document.getElementById(i),S=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage[k]||"{}");localStorage[k]=JSON.stringify(v)}catch{return{}}};
+let st=S("st")||{},me=S("me")||{};
+for(const k of "nepc")$(k).value=me[k]||"";
+const q=s=>"https://www.google.com/search?q="+encodeURIComponent(s),term=k=>$(k).value.trim();
+const url=d=>{const v=term($("by").value);return v?q(`site:${d} "${v}" ${$("by").value=="n"?term("c"):""}`):"https://"+d};
+function draw(){
+$("web").innerHTML="";for(const[k,label]of[["n","name"],["e","email"],["p","phone"]]){const v=term(k);if(!v)continue;for(const[en,u]of[["Google",q(`"${v}"`)],["Bing","https://www.bing.com/search?q="+encodeURIComponent(`"${v}"`)],["DuckDuckGo","https://duckduckgo.com/?q="+encodeURIComponent(`"${v}"`)]]){const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.textContent=`${en}: my ${label}`;a.style.display="block";$("web").append(a)}}
+$("h").textContent=D.length+" sites to check";$("l").innerHTML="";
+for(const d of D.filter(d=>d.includes(term("f").toLowerCase()))){const li=document.createElement("li");li.innerHTML=`<a target="_blank" rel="noopener">${d}</a><select>${["Unchecked","Opened","Not found","Found","Requested","Removed"].map(o=>`<option>${o}</option>`).join("")}</select>`;const a=li.firstChild,s=li.lastChild;a.href=url(d);s.value=st[d]||"Unchecked";s.onchange=()=>{st[d]=s.value;S("st",st)};$("l").append(li)}}
+document.addEventListener("input",e=>{if("nepc".includes(e.target.id)){me[e.target.id]=e.target.value;S("me",me)}if(["n","e","p","c","f","by"].includes(e.target.id)){clearTimeout(window.tm);window.tm=setTimeout(draw,400)}});
+$("nx").onclick=()=>{const d=D.find(d=>!st[d]||st[d]=="Unchecked");if(d){open(url(d),"_blank","noopener");st[d]="Opened";S("st",st);draw()}};
+$("mk").onclick=()=>$("t").value=`Subject: Request to delete my personal information
+
+Hello,
+Your site publishes my personal information here: ${term("u")}
+Please delete it, stop selling or sharing it, and confirm in writing when done. I make this request under any privacy law that applies to me.
+
+Name: ${term("n")}
+Email: ${term("e")}
+
+Thank you.`;
+$("go").onclick=async()=>{const key=term("k"),terms=["n","e","p"].map(term).filter(Boolean);
+if(!key||!terms.length){$("st").textContent="Add your API key and at least a name, email or phone.";return}
+$("go").disabled=true;$("res").innerHTML="";const seen=new Set();let done=0,fail=0;const jobs=[];
+for(const t of terms){jobs.push([t]);for(let i=0;i<D.length;i+=20)jobs.push([t,D.slice(i,i+20)])}
+for(const[t,dom]of jobs){try{const r=await fetch("https://api.tavily.com/search",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+key},body:JSON.stringify({query:`"${t}"`,max_results:20,include_domains:dom})});if(!r.ok)throw r.status;
+for(const x of(await r.json()).results){const text=`${x.title} ${x.content} ${x.url}`.toLowerCase(),dg=t.replace(/\D/g,"");if(seen.has(x.url)||!(text.includes(t.toLowerCase())||(dg.length>=10&&text.replace(/[\s().-]/g,"").includes(dg.slice(-10)))))continue;seen.add(x.url);const a=document.createElement("a");a.href=x.url;a.textContent=x.url;a.target="_blank";a.rel="noopener";a.style.cssText="display:block;overflow-wrap:anywhere";$("res").append(a)}}catch(err){fail++;if(fail>=3&&fail>done){$("st").textContent="";break}}done+=1;$("st").textContent=`Searched ${done} of ${jobs.length}. Possible matches: ${seen.size}. Failed: ${fail}.`}
+if(fail)$("st").textContent+=" Some searches failed: check your key and credits, or use the Python script.";$("go").disabled=false};
+draw();
+</script></body></html>
